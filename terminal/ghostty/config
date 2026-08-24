@@ -174,8 +174,8 @@ keybind = cmd+ctrl+k=goto_split:top
 keybind = cmd+ctrl+l=goto_split:right
 
 # --- 全局下拉终端 ---
-# ⌘`：任意 App 中呼出/收起 Quick Terminal
-keybind = global:cmd+grave_accent=toggle_quick_terminal
+# ⌘⇧`：任意 App 中呼出/收起 Quick Terminal
+keybind = global:cmd+shift+grave_accent=toggle_quick_terminal
 
 # --- 配置 ---
 # ⌘⇧,：重新加载配置（多数项即时生效）
