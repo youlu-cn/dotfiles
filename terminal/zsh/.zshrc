@@ -1,22 +1,35 @@
 # ==========================================
 # 0. 基础环境
 # ==========================================
+typeset -U path PATH
+
 export EDITOR="nvim"
 export VISUAL="$EDITOR"
 
-if command -v brew >/dev/null 2>&1; then
-  export HOMEBREW_PREFIX="$(brew --prefix)"
+if [[ -z "${HOMEBREW_PREFIX:-}" ]]; then
+  if [[ -d /opt/homebrew ]]; then
+    export HOMEBREW_PREFIX="/opt/homebrew"
+  elif [[ -d /usr/local/Homebrew ]]; then
+    export HOMEBREW_PREFIX="/usr/local"
+  fi
 fi
+
+# 历史记录优化
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
 
 # ==========================================
 # 1. 开发环境变量
 # ==========================================
-export GOROOT=/opt/homebrew/opt/golang/libexec
 export GOPATH="$HOME/Developer"
-export GO111MODULE=on
 export GOPRIVATE=gitlab.com,github.com/qmessenger,github.com/appootb,github.com/snelc,github.com/trysths,github.com/richi-tech,github.com/rottor-dev
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$HOME/.pub-cache/bin:$PATH"
+export PATH="$GOPATH/bin:$HOME/.pub-cache/bin:$HOME/.local/bin:$PATH"
 
 # ==========================================
 # 2. Antidote 插件管理
@@ -28,6 +41,9 @@ if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
     antidote load
   fi
 fi
+
+# 强制启用 Emacs 键位（避免 EDITOR=nvim 触发 vi 模式导致 Ctrl+B/F 失效）
+bindkey -e
 
 # ==========================================
 # 3. 现代 CLI 工具替换
@@ -82,4 +98,3 @@ if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
   alias cd="z"
 fi
-export PATH="$HOME/.local/bin:$PATH"
